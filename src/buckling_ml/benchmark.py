@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from .models import PhysicsInformedMLP, SpectralOperator, physics_loss
-from .solver import dataset
+from .solver import dataset, step
 
 
 def train(model: torch.nn.Module, x: torch.Tensor, y: torch.Tensor, epochs: int = 120) -> float:
@@ -54,10 +54,14 @@ def run(output: Path, epochs: int = 120) -> dict[str, dict[str, float]]:
             "training_seconds": elapsed,
             "latency_ms_per_sample": latency,
         }
+    reference = y[split]
+    start = time.perf_counter()
+    step(reference, float(x[split, -2]), float(x[split, -1]))
+    reference_latency = (time.perf_counter() - start) * 1000
     results["finite_difference"] = {
         "relative_l2": 0.0,
         "training_seconds": 0.0,
-        "latency_ms_per_sample": 0.0,
+        "latency_ms_per_sample": reference_latency,
     }
     (output / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     fig, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
