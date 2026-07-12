@@ -1,0 +1,17 @@
+{
+  "pinn": {
+    "relative_l2": 0.004338476806879044,
+    "training_seconds": 0.6387637000298128,
+    "latency_ms_per_sample": 0.003986458371703823
+  },
+  "spectral_operator": {
+    "relative_l2": 0.3147772252559662,
+    "training_seconds": 0.4094283999875188,
+    "latency_ms_per_sample": 0.004849999944174972
+  },
+  "finite_difference": {
+    "relative_l2": 0.0,
+    "training_seconds": 0.0,
+    "latency_ms_per_sample": 0.0
+  }
+}
